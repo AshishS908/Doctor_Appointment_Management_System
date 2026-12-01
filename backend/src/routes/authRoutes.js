@@ -55,7 +55,8 @@ router.post("/login", async (req, res) => {
     return res.status(400).json({ message: "Email and password are required" });
   }
 
-  const user = await User.findOne({ email });
+  const normalizedEmail = email.trim().toLowerCase();
+  const user = await User.findOne({ email: normalizedEmail });
   if (!user || !(await bcrypt.compare(password, user.password))) {
     return res.status(401).json({ message: "Email or password is incorrect" });
   }
